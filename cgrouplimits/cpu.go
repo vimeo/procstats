@@ -28,7 +28,7 @@ func CPU() float64 {
 	return cgroupLimit
 }
 
-// CPUStats encapuslates the CPU Limit, throttling, etc.
+// CPUStats encapsulates the CPU Limit, throttling, etc.
 type CPUStats struct {
 	Limit         float64
 	Usage         procstats.CPUTime
@@ -41,9 +41,9 @@ type CPUStats struct {
 // Currently only works within cgroups with cpu-limits (CS-34)
 func CPUStat() (CPUStats, error) {
 	cgcpustats, err := GetCgroupCPUStats()
-	// TODO(CS-34): implement a host-level fallback for the non-l-limit
+	// TODO(CS-34): implement a host-level fallback for the non-limit
 	// fields that are a useful approximation of the cgroup
-	// usage/throttle-time me fields.
+	// usage/throttle-time fields.
 	if err != nil {
 		return CPUStats{Limit: CPU()}, err
 	}
