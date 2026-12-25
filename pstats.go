@@ -30,7 +30,7 @@ func (c *CPUTime) Sub(other *CPUTime) CPUTime {
 	}
 }
 
-// Add subtracts the operand from the receiver, returning a new CPUTime object.
+// Add adds the operand to the receiver, returning a new CPUTime object.
 func (c *CPUTime) Add(other *CPUTime) CPUTime {
 	return CPUTime{
 		Utime: c.Utime + other.Utime,
@@ -58,7 +58,7 @@ func MaxRSS(pid int) (int64, error) {
 	return readMaxRSS(pid)
 }
 
-// ResetMaxRSS returns the maximum RSS (High Water Mark) of the process with PID
+// ResetMaxRSS resets the maximum RSS (High Water Mark) of the process with PID
 // pid.
 // This is a portable wrapper around platform-specific functions.
 func ResetMaxRSS(pid int) error {

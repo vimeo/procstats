@@ -9,4 +9,4 @@ var ErrCGroupsNotSupported = errors.New(
 
 // ErrUnimplementedPlatform is returned on systems for which usage/limits
 // querying has not been implemented.
-var ErrUnimplementedPlatform = errors.New("support for this platform is unimplmented")
+var ErrUnimplementedPlatform = errors.New("support for this platform is unimplemented")
